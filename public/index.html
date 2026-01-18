@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Rubber duck</title>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <!-- The scripts (including mediapipe module) -->
+	    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.11/lib/p5.min.js"></script>
+        <script type="module" src="js/mediapipe.js"></script>
+	    <script src="js/duck.js"></script>
+	    <script src="js/main.js"></script>
+        <link rel="icon" href="favicon.ico" type="image/ico">
+    </head>
+    <body script="">
+        <!-- The video and canvas elements for webcam and output -->
+        <div id="buttonContainer">
+            <button id="webcamButton" class="mdc-button mdc-button--raised">Start WEBCAM</button>
+            <button id="calibrateButton" class="mdc-button mdc-button--raised">Calibrate</button>
+        </div>
+        <!-- The video and canvas elements for webcam and output -->
+        <video id="webcam" class="overlay" autoplay playsinline></video>
+        <canvas class="output_canvas overlay" id="output_canvas"></canvas>
+        <!-- p5.js canvas -->
+        <main></main>
+
+    </body>
+</html>

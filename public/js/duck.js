@@ -1,24 +1,15 @@
-let index = 0;
-
-function processResults(mediapipeResults) {
-    while (mediapipeResults.length > index) {
-        //console.log(mediapipeResults[index]);
-        process(mediapipeResults[index])
-        index++;
-    }
-}
-
+// selected landmarks for head pose estimation
 let selectRightSide = [109, 103, 63, 50, 127, 58, 208, 131];
 let selectLeftSide = [338, 332, 293, 280, 356, 288, 428, 360];
 let selectMid = [10, 151, 9, 8, 6, 5, 4, 1, 200, 199, 175];
 
+// lamest low pass filter
 class lpf {
     constructor(alpha) {
         this.alpha = alpha;
         this.s = 0;
         this.initialized = false;
     }
-
     filter(value) {
         let result;
         if (this.initialized) {
@@ -36,19 +27,17 @@ let pitchLPF = new lpf(0.3);
 let yawLPF = new lpf(0.3);
 let rollLPF = new lpf(0.3);
 
-function calibrate() {
-    console.log("calibrating...");
-    if (window.pitch !== undefined) {
-        window.basePitch = window.pitch;
-    }
-    if (window.yaw !== undefined) {
-        window.baseYaw = window.yaw;
-    }
-    if (window.roll !== undefined) {
-        window.baseRoll = window.roll;
+// processing mediapipe results
+let index = 0;
+function processResults(mediapipeResults) {
+    while (mediapipeResults.length > index) {
+        //console.log(mediapipeResults[index]);
+        process(mediapipeResults[index])
+        index++;
     }
 }
 
+// process one mediapipe results
 function process(result) {
 
     if (result.faceLandmarks && result.faceLandmarks.length > 0) {
@@ -93,12 +82,11 @@ function process(result) {
 
         let pitch = Math.asin(-avg.z) * (180 / Math.PI);
 
-        console.log(avg, pitch);
-
         window.pitch = pitchLPF.filter(pitch);
     }
 }
 
+// vector utilities
 function vecAdd(a, b) {
     return {x: a.x + b.x,
             y: a.y + b.y,

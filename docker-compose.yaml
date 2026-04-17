@@ -1,0 +1,6 @@
+services:
+  duck:
+    build: ./
+    restart: unless-stopped
+    ports:
+      - "${PORT}:80"
